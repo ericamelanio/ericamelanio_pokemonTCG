@@ -765,6 +765,7 @@ img {
 
 .grid-cols-1 { grid-template-columns: 1fr; }
 
+/* USE FOR RESPONSIVENESS*/
 @media (max-width: 640px) {
   .container {
     padding: 0 0.75rem;
