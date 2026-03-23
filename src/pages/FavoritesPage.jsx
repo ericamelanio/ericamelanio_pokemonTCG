@@ -11,25 +11,21 @@ const FavoritesPage = () => {
 
   return (
     <div className="container page-content">
-      <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2"> My Favorite Cards</h1>
-        <p className="text-gray-600">Your personal collection of favorite Pokémon cards</p>
+      <div className="page-heading">
+        <h1>My Favorite Cards</h1>
+        <p>Your personal collection of favorite Pokémon cards</p>
       </div>
       {favoriteIds.length === 0 ? (
-        <div className="text-center py-12">
-          <div className="text-6xl mb-4">🤍</div>
-          <h3 className="text-xl font-semibold text-gray-700 mb-2">No favorites yet</h3>
-          <p className="text-gray-500">
-            Start exploring cards and add them to your favorites by clicking the heart button!
-          </p>
+        <div className="empty-state">
+          <div className="empty-state-icon">🤍</div>
+          <h3>No favorites yet</h3>
+          <p>Start exploring cards and add them to your favorites by clicking the heart button!</p>
         </div>
       ) : (
         <>
-          <div className="mb-4">
-            <p className="text-gray-600">
-              Showing {data?.data?.length || 0} favorite cards
-            </p>
-          </div>
+          <p style={{color: 'var(--text-secondary)', marginBottom: '1rem', fontSize: '0.9rem'}}>
+            Showing {data?.data?.length || 0} favorite cards
+          </p>
           <CardGrid cards={data?.data} loading={isLoading} error={error} />
         </>
       )}

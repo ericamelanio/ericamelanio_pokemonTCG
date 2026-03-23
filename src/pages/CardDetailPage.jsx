@@ -8,7 +8,22 @@ const CardDetailPage = () => {
   if (isLoading) {
     return (
       <div className="container page-content">
-        <div className="bg-gray-200 rounded-lg h-96 animate-pulse"></div>
+        <div className="detail-wrapper">
+          <div className="detail-left">
+            <div className="skeleton-shimmer" style={{width: '100%', paddingBottom: '140%', borderRadius: 'var(--radius-lg)'}} />
+            <div className="skeleton-line skeleton-shimmer" style={{width: '60%', height: '1.1rem', margin: '0.85rem auto 0.5rem'}} />
+            <div style={{display: 'flex', gap: '0.4rem', justifyContent: 'center'}}>
+              <div className="skeleton-badge skeleton-shimmer" />
+              <div className="skeleton-badge skeleton-shimmer" style={{width: '3.5rem'}} />
+            </div>
+          </div>
+          <div className="detail-right">
+            <div className="skeleton-line skeleton-shimmer" style={{width: '45%', height: '0.85rem', marginBottom: '0.65rem'}} />
+            <div className="skeleton-shimmer" style={{width: '100%', height: '14rem', borderRadius: 'var(--radius-md)'}} />
+            <div className="skeleton-line skeleton-shimmer" style={{width: '30%', height: '0.85rem', marginTop: '1.5rem', marginBottom: '0.65rem'}} />
+            <div className="skeleton-shimmer" style={{width: '100%', height: '6rem', borderRadius: 'var(--radius-md)'}} />
+          </div>
+        </div>
       </div>
     );
   }
@@ -31,78 +46,124 @@ const CardDetailPage = () => {
 
   return (
     <div className="container page-content">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">🔍 Card Details</h1>
-          <p className="text-gray-600">Detailed information about this Pokémon card</p>
+      <div className="detail-wrapper">
+        {/* Left: Image + Name */}
+        <div className="detail-left">
+          <img
+            src={card.data.images.large}
+            alt={card.data.name}
+            className="detail-image"
+          />
+          <h2 className="detail-name">{card.data.name}</h2>
+          <div className="detail-badges">
+            {card.data.types?.map((t) => (
+              <span key={t} className="detail-type-badge">{t}</span>
+            ))}
+            {card.data.rarity && (
+              <span className="detail-rarity-badge">{card.data.rarity}</span>
+            )}
+          </div>
         </div>
-        <div className="card-detail mb-6">
-          <div className="md:flex">
-            <div className="md:w-1/3 p-6 text-center">
-              <img
-                src={card.data.images.large}
-                alt={card.data.name}
-                className=""
-              />
-            </div>
-            <div className="md:w-2/3 p-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">{card.data.name}</h2>
 
-              <table className="w-full text-left border border-blue-300 bg-white/5 mb-6">
-                <tbody>
-                  <tr className="border-b border-blue-300">
-                    <th className="px-3 py-2 font-medium text-gray-200">HP</th>
-                    <td className="px-3 py-2 text-gray-100">{card.data.hp || 'N/A'}</td>
-                  </tr>
-                  <tr className="border-b border-blue-300">
-                    <th className="px-3 py-2 font-medium text-gray-200">Type</th>
-                    <td className="px-3 py-2 text-gray-100">{card.data.types?.join(', ') || 'N/A'}</td>
-                  </tr>
-                  <tr className="border-b border-blue-300">
-                    <th className="px-3 py-2 font-medium text-gray-200">Rarity</th>
-                    <td className="px-3 py-2 text-gray-100">{card.data.rarity || 'N/A'}</td>
-                  </tr>
-                  <tr className="border-b border-blue-300">
-                    <th className="px-3 py-2 font-medium text-gray-200">Set</th>
-                    <td className="px-3 py-2 text-gray-100">{card.data.set?.name || 'Unknown'}</td>
-                  </tr>
+        {/* Right: Details */}
+        <div className="detail-right">
+          <h3 className="detail-section-title">Card Information</h3>
+          <table className="detail-table">
+            <tbody>
+              <tr>
+                <th>HP</th>
+                <td>{card.data.hp || 'N/A'}</td>
+              </tr>
+              <tr>
+                <th>Type</th>
+                <td>{card.data.types?.join(', ') || 'N/A'}</td>
+              </tr>
+              <tr>
+                <th>Rarity</th>
+                <td>{card.data.rarity || 'N/A'}</td>
+              </tr>
+              <tr>
+                <th>Set</th>
+                <td>{card.data.set?.name || 'Unknown'}</td>
+              </tr>
+              <tr>
+                <th>Artist</th>
+                <td>{card.data.artist || 'Unknown'}</td>
+              </tr>
+              <tr>
+                <th>Supertype</th>
+                <td>{card.data.supertype || 'N/A'}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          {card.data.attacks && card.data.attacks.length > 0 && (
+            <div className="detail-section">
+              <h3 className="detail-section-title"> Attacks</h3>
+              <table className="detail-table">
+                <thead>
                   <tr>
-                    <th className="px-3 py-2 font-medium text-gray-200">Attacks</th>
-                    <td className="px-3 py-2 text-gray-100">{card.data.attacks?.length || 0}</td>
+                    <th>Name</th>
+                    <th>Damage</th>
+                    <th>Description</th>
                   </tr>
+                </thead>
+                <tbody>
+                  {card.data.attacks.map((attack, index) => (
+                    <tr key={index}>
+                      <td className="font-semibold">{attack.name}</td>
+                      <td>{attack.damage || '—'}</td>
+                      <td className="detail-attack-text">{attack.text || '—'}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
-
-              {card.data.attacks && card.data.attacks.length > 0 && (
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-3">⚔️ Attacks</h3>
-                  <div className="space-y-3">
-                    {card.data.attacks.map((attack, index) => (
-                      <div key={index} className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
-                        <div className="font-semibold text-gray-800 mb-1">{attack.name}</div>
-                        <div className="text-sm text-gray-600 mb-2">{attack.text}</div>
-                        <div className="text-sm font-medium text-blue-600">💪 Damage: {attack.damage || 'N/A'}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {card.data.weaknesses && card.data.weaknesses.length > 0 && (
-                <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-3">😰 Weaknesses</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {card.data.weaknesses.map((weakness, index) => (
-                      <div key={index} className="bg-red-50 px-3 py-2 rounded-lg border border-red-200">
-                        <span className="font-medium text-red-700">{weakness.type}:</span>
-                        <span className="ml-1 text-red-600">{weakness.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
-          </div>
+          )}
+
+          {card.data.weaknesses && card.data.weaknesses.length > 0 && (
+            <div className="detail-section">
+              <h3 className="detail-section-title"> Weaknesses</h3>
+              <table className="detail-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {card.data.weaknesses.map((w, index) => (
+                    <tr key={index}>
+                      <td>{w.type}</td>
+                      <td>{w.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {card.data.resistances && card.data.resistances.length > 0 && (
+            <div className="detail-section">
+              <h3 className="detail-section-title">🛡️ Resistances</h3>
+              <table className="detail-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {card.data.resistances.map((r, index) => (
+                    <tr key={index}>
+                      <td>{r.type}</td>
+                      <td>{r.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </div>

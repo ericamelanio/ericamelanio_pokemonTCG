@@ -34,67 +34,52 @@ const SearchBar = () => {
   const cardTypes = ['Pokémon', 'Trainer', 'Energy'];
 
   return (
-    <div className="search-container">
-      <div className="mb-4">
-        <label className="block text-sm font-medium mb-2">
-          � Search cards by name, type, or rarity
-        </label>
+    <div className="nav-filters">
+      <div className="nav-filter-search">
         <input
           type="text"
           placeholder="Search cards by name..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="form-input"
+          className="nav-filter-input"
         />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">        <div>
-          <label className="block text-sm font-medium mb-2">
-            Card Type
-          </label>
-          <select
-            value={selectedCardType}
-            onChange={(e) => setSelectedCardType(e.target.value)}
-            className="form-select"
-          >
-            <option value="">All Types</option>
-            {cardTypes.map((cardType) => (
-              <option key={cardType} value={cardType}>
-                {cardType}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">
-            Rarity
-          </label>
-          <select
-            value={selectedRarity}
-            onChange={(e) => setSelectedRarity(e.target.value)}
-            className="form-select"
-          >
-            <option value="">All Rarities</option>
-            {rarities.map((rarity) => (
-              <option key={rarity} value={rarity}>
-                {rarity}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2">
-            Sort By
-          </label>
-          <select
-            className="form-select"
-          >
-            <option value="">Newest</option>
-            <option value="">Popular</option>
-            <option value="">Price: Low to High</option>
-            <option value="">Price: High to Low</option>
-          </select>
-        </div>
-      </div>
+      <select
+        value={selectedType}
+        onChange={(e) => setSelectedType(e.target.value)}
+        className="nav-filter-select"
+      >
+        <option value="">All Pokemon Types</option>
+        {types.map((type) => (
+          <option key={type} value={type}>{type}</option>
+        ))}
+      </select>
+      <select
+        value={selectedCardType}
+        onChange={(e) => setSelectedCardType(e.target.value)}
+        className="nav-filter-select"
+      >
+        <option value="">All Card Categories</option>
+        {cardTypes.map((cardType) => (
+          <option key={cardType} value={cardType}>{cardType}</option>
+        ))}
+      </select>
+      <select
+        value={selectedRarity}
+        onChange={(e) => setSelectedRarity(e.target.value)}
+        className="nav-filter-select"
+      >
+        <option value="">All Rarities</option>
+        {rarities.map((rarity) => (
+          <option key={rarity} value={rarity}>{rarity}</option>
+        ))}
+      </select>
+      <select className="nav-filter-select">
+        <option value="">Sort: Newest</option>
+        <option value="">Popular</option>
+        <option value="">Price: Low → High</option>
+        <option value="">Price: High → Low</option>
+      </select>
     </div>
   );
 };
