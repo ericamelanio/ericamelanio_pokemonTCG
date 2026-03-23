@@ -13,6 +13,7 @@ const CardGrid = ({ cards, loading, error }) => {
                 <div className="skeleton-badge skeleton-shimmer" />
                 <div className="skeleton-badge skeleton-shimmer" style={{width: '3.5rem'}} />
               </div>
+              
               <div className="skeleton-stats">
                 <div className="skeleton-stat skeleton-shimmer" />
                 <div className="skeleton-stat skeleton-shimmer" />

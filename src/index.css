@@ -497,7 +497,6 @@ img {
   font-weight: 600;
 }
 
-/* --- Pagination --- */
 .pagination {
   display: flex;
   justify-content: center;
@@ -516,7 +515,6 @@ img {
   color: var(--text-secondary);
 }
 
-/* --- Card Detail Page --- */
 .detail-wrapper {
   display: flex;
   gap: 2.5rem;
@@ -667,7 +665,6 @@ img {
   }
 }
 
-/* --- Empty State --- */
 .empty-state {
   text-align: center;
   padding: 3rem 1rem;
@@ -693,7 +690,6 @@ img {
   margin: 0 auto;
 }
 
-/* --- Skeleton Loading --- */
 .skeleton-shimmer {
   background: linear-gradient(
     110deg,
@@ -757,7 +753,6 @@ img {
   border-radius: var(--radius-sm);
 }
 
-/* --- Utility Helpers --- */
 .text-center { text-align: center; }
 .text-sm { font-size: 0.875rem; }
 .font-medium { font-weight: 500; }
@@ -785,7 +780,6 @@ img {
 
 .grid-cols-1 { grid-template-columns: 1fr; }
 
-/* --- Responsive --- */
 @media (max-width: 640px) {
   .container {
     padding: 0 0.75rem;
